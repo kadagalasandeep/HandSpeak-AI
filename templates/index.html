@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Sign Language Translator | HandSpeak</title>
+  <meta name="description" content="Real-time AI-powered sign language translator using computer vision and deep learning. Converts hand gestures to text and speech instantly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <!-- ─── Animated Background ─── -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+  <div class="bg-glow glow-3"></div>
+
+  <!-- ─── Header ─── -->
+  <header class="header" role="banner">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🤟</span>
+        <div class="logo-text">
+          <span class="logo-name">HandSpeak</span>
+          <span class="logo-tagline">AI Sign Translator</span>
+        </div>
+      </div>
+      <div class="header-status">
+        <button class="btn btn-ghost btn-sm" id="room-btn" onclick="joinRoomPrompt()" style="margin-right: 10px;">🚪 Join Room</button>
+        <div class="status-pill" id="connection-status">
+          <span class="status-dot"></span>
+          <span class="status-label">Connecting...</span>
+        </div>
+        <div class="fps-badge" id="fps-badge">0 FPS</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── Main Layout ─── -->
+  <main class="main-grid">
+
+    <!-- ═══ Left Panel: Camera + Detection ═══ -->
+    <section class="panel camera-panel" aria-label="Camera feed and detection">
+      <div class="panel-header">
+        <h2 class="panel-title">
+          <span class="panel-icon">📷</span> Live Camera
+        </h2>
+        <div class="camera-controls">
+          <button class="btn btn-primary btn-sm" id="toggle-camera-btn" onclick="toggleCamera()">Turn On Camera</button>
+          <button class="btn btn-ghost btn-sm" id="mirror-btn" title="Mirror camera">⇄ Mirror</button>
+          <button class="btn btn-ghost btn-sm" id="screenshot-btn" title="Take screenshot">📸</button>
+        </div>
+      </div>
+
+      <div class="camera-wrapper">
+        <div class="zoom-container" id="zoom-container">
+          <!-- Local Video -->
+          <div class="video-box local" id="local-box">
+            <div class="video-label" id="local-label">You (Signer)</div>
+            <img id="local-video-display" src="" alt="Camera Off" />
+            <video id="hidden-video" autoplay playsinline muted style="display:none;"></video>
+            <canvas id="hidden-canvas" style="display:none;"></canvas>
+            <div class="scan-line"></div>
+            <div class="cam-placeholder" id="cam-placeholder">
+              <div class="cam-placeholder-icon">📷</div>
+              <div class="cam-placeholder-text">Click <strong>Turn On Camera</strong><br/>to begin sign detection</div>
+            </div>
+          </div>
+          <!-- Remote Video -->
+          <div class="video-box remote" id="remote-box" style="display:none;">
+            <div class="video-label" id="remote-label">Remote User</div>
+            <img id="remote-video-display" src="" alt="Waiting for video..." />
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Gesture Display -->
+      <div class="gesture-display" id="gesture-display">
+        <div class="gesture-label-row">
+          <span class="gesture-label-text">Detected Gesture</span>
+          <span class="gesture-badge badge-idle" id="gesture-badge">IDLE</span>
+        </div>
+        <div class="gesture-big" id="gesture-big">—</div>
+        <div class="confidence-row">
+          <span class="conf-label">Confidence</span>
+          <div class="conf-bar-wrap">
+            <div class="conf-bar" id="conf-bar" style="width:0%"></div>
+          </div>
+          <span class="conf-value" id="conf-value">0%</span>
+        </div>
+      </div>
+
+      <!-- Voice Controls -->
+      <div class="voice-row">
+        <button class="btn btn-primary btn-glow" id="speak-btn" onclick="speakGesture()">
+          <span class="btn-icon">🔊</span> Speak It
+        </button>
+        <button class="btn btn-secondary" id="add-sentence-btn" onclick="addToSentence()">
+          <span class="btn-icon">➕</span> Add to Sentence
+        </button>
+        <button class="btn btn-ghost" id="clear-btn" onclick="clearHistory()">
+          <span class="btn-icon">🗑</span> Clear
+        </button>
+      </div>
+    </section>
+
+    <!-- ═══ Right Panel: Output + History ═══ -->
+    <aside class="right-panels">
+
+      <!-- Silent Typing / Text-to-Sign Panel -->
+      <div class="panel text-to-sign-panel" aria-label="Type text to speak and show signs">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            <span class="panel-icon">⌨️</span> Silent Typing (Text ➔ Voice & 3D Sign)
+          </h2>
+        </div>
+        <div class="text-to-sign-content">
+          <input type="text" id="tts-input" class="tts-input" placeholder="Type here to automatically speak..." autocomplete="off" />
+          <button class="btn btn-primary btn-glow" onclick="playTextToSign()">🗣️ Speak</button>
+        </div>
+        <div class="hologram-viewer" id="hologram-viewer">
+          <span class="hologram-placeholder">3D Gesture Projection Area</span>
+        </div>
+      </div>
+
+      <!-- Sentence Builder -->
+      <div class="panel sentence-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            <span class="panel-icon">📝</span> Sentence Builder
+          </h2>
+          <button class="btn btn-ghost btn-sm" onclick="speakSentence()">🔊 Speak All</button>
+        </div>
+        <div class="sentence-display" id="sentence-display">
+          <span class="sentence-placeholder">Tap "Add to Sentence" to build a phrase...</span>
+        </div>
+        <div class="sentence-actions">
+          <button class="btn btn-ghost btn-sm" onclick="clearSentence()">Clear</button>
+          <button class="btn btn-ghost btn-sm" onclick="copyToClipboard()">📋 Copy</button>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-detected">0</div>
+          <div class="stat-label">Gestures Detected</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-confidence">0%</div>
+          <div class="stat-label">Avg Confidence</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-hand">—</div>
+          <div class="stat-label">Hand Status</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-model">—</div>
+          <div class="stat-label">Model Status</div>
+        </div>
+      </div>
+
+      <!-- Detection Log -->
+      <div class="panel log-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            <span class="panel-icon">⚡</span> Detection Log
+          </h2>
+          <button class="btn btn-ghost btn-sm" id="clear-log-btn" onclick="clearLog()">Clear</button>
+        </div>
+        <div class="log-list" id="log-list" role="log" aria-live="polite">
+          <div class="log-empty">No gestures detected yet. Show your hand!</div>
+        </div>
+      </div>
+
+      <!-- Gesture Guide -->
+      <div class="panel guide-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            <span class="panel-icon">📖</span> Gesture Guide
+          </h2>
+        </div>
+        <div class="guide-grid" id="guide-grid">
+          <!-- Populated by JS from /api/labels -->
+          <div class="guide-loading">Loading gestures...</div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- ─── Voice Setting Toast ─── -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ─── Hidden canvas for screenshot ─── -->
+  <canvas id="screenshot-canvas" style="display:none"></canvas>
+
+  <!-- ─── Scripts ─── -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+venv/
+env/
+.vscode/
+dataset/
+model/*.h5
+model/*.json
+!model/labels.json
+node_modules/
+.DS_Store
