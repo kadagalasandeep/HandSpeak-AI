@@ -31,7 +31,7 @@ def add_header(response):
     response.headers['Expires'] = '-1'
     return response
 
-socketio = SocketIO(app, cors_allowed_origins="*", async_mode="threading")
+socketio = SocketIO(app, cors_allowed_origins="*", async_mode="eventlet")
 
 # ── Global State ──────────────────────────────────────────────────
 predictor = GesturePredictor()

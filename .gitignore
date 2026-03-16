@@ -5,7 +5,7 @@ venv/
 env/
 .vscode/
 dataset/
-model/*.h5
+# model/*.h5
 model/*.json
 !model/labels.json
 node_modules/
