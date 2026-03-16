@@ -14,4 +14,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Use 1 worker and eventlet for SocketIO support
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--worker-class", "eventlet", "-w", "1", "app:app"]
+CMD ["gunicorn", "--bind", "0.0.0.0:7860", "--worker-class", "eventlet", "-w", "1", "app:app"]

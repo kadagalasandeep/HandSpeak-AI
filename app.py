@@ -241,4 +241,4 @@ if __name__ == "__main__":
     print(f"  [+] Vocabulary: {len(predictor.labels)} active gestures")
     print(f"  [+] Local Server: http://localhost:5000")
     print("=" * 55)
-    socketio.run(app, host="0.0.0.0", port=5000, debug=False, use_reloader=False)
+    socketio.run(app, host="0.0.0.0", port=7860, debug=False, use_reloader=False)
