@@ -1,4 +1,14 @@
+---
+title: HandSpeak AI
+emoji: 🤟
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+---
+
 # 🤟 HandSpeak — AI Bridge for Universal Communication
+
 
 HandSpeak is an advanced AI-powered accessibility platform designed to bridge the communication gap between the **Deaf and Mute community** and the rest of the world. By combining real-time **Neural Hand Tracking** with **Deep Learning classification**, HandSpeak translates sign language into spoken words and text instantly.
 
