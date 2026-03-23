@@ -5,16 +5,16 @@ Press ESC to exit.
 """
 import cv2
 import mediapipe as mp
+import mediapipe.python.solutions.hands as mp_hands
+import mediapipe.python.solutions.drawing_utils as mp_draw
+import mediapipe.python.solutions.drawing_styles as mp_drawing_styles
 
-mp_hands = mp.solutions.hands
 hands = mp_hands.Hands(
     static_image_mode=False,
     max_num_hands=2,
     min_detection_confidence=0.7,
     min_tracking_confidence=0.5
 )
-mp_draw = mp.solutions.drawing_utils
-mp_drawing_styles = mp.solutions.drawing_styles
 
 cap = cv2.VideoCapture(0)
 print("Hand Detection running... Press ESC to exit.")

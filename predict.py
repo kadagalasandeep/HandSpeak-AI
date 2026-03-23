@@ -18,9 +18,10 @@ MODEL_PATH = "model/sign_model.h5"
 LABELS_PATH = "model/labels.json"
 IMG_SIZE = 64
 
-mp_hands = mp.solutions.hands
-mp_draw = mp.solutions.drawing_utils
-mp_drawing_styles = mp.solutions.drawing_styles
+# DIRECT IMPORTS (Fixes the solutions attribute error)
+from mediapipe.python.solutions import hands as mp_hands
+from mediapipe.python.solutions import drawing_utils as mp_draw
+from mediapipe.python.solutions import drawing_styles as mp_drawing_styles
 
 
 class GesturePredictor:

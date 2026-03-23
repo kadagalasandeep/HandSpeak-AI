@@ -13,14 +13,17 @@ import os
 import argparse
 import time
 
-mp_hands = mp.solutions.hands
+# robust mediapipe imports
+import mediapipe.python.solutions.hands as mp_hands
+import mediapipe.python.solutions.drawing_utils as mp_draw
+import mediapipe.python.solutions.drawing_styles as mp_drawing_styles
+
 hands = mp_hands.Hands(
     static_image_mode=False,
     max_num_hands=1,
     min_detection_confidence=0.7,
     min_tracking_confidence=0.5
 )
-mp_draw = mp.solutions.drawing_utils
 
 DATASET_PATH = "dataset"
 IMG_SIZE = 64
