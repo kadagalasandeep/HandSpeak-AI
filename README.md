@@ -7,65 +7,117 @@ sdk: docker
 app_port: 7860
 ---
 
-# 🤟 HandSpeak — AI Bridge for Universal Communication
+<div align="center">
 
+# 🤟 HandSpeak AI
+### Real-Time Sign Language Translator Powered by AI
 
-HandSpeak is an advanced AI-powered accessibility platform designed to bridge the communication gap between the **Deaf and Mute community** and the rest of the world. By combining real-time **Neural Hand Tracking** with **Deep Learning classification**, HandSpeak translates sign language into spoken words and text instantly.
+[![Live Demo](https://img.shields.io/badge/🤗%20Hugging%20Face-Live%20Demo-blue?style=for-the-badge)](https://huggingface.co/spaces/aasdafgdhtfy6/HandSpeak-Ai)
+[![Python](https://img.shields.io/badge/Python-3.10-blue?style=for-the-badge&logo=python)](https://python.org)
+[![Flask](https://img.shields.io/badge/Flask-3.0-black?style=for-the-badge&logo=flask)](https://flask.palletsprojects.com)
+[![MediaPipe](https://img.shields.io/badge/MediaPipe-0.10-orange?style=for-the-badge)](https://mediapipe.dev)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker)](https://docker.com)
+
+*Breaking the silence through the power of AI.*
+
+</div>
+
+---
+
+## 🌟 What is HandSpeak?
+
+HandSpeak is an advanced AI-powered accessibility platform designed to bridge the communication gap between the **Deaf and Mute community** and the rest of the world. By combining real-time **Neural Hand Tracking** with **Deep Learning gesture classification**, HandSpeak translates sign language into spoken words and text — instantly.
 
 > **Mission:** To empower social inclusion by providing a seamless, real-time communication interface for individuals who use sign language as their primary mode of expression.
 
 ---
 
-## 🚀 Key Communication Features
+## 🚀 Live Demo
 
-| Feature | Impact for Communication |
+👉 **Try it now:** [https://huggingface.co/spaces/aasdafgdhtfy6/HandSpeak-Ai](https://huggingface.co/spaces/aasdafgdhtfy6/HandSpeak-Ai)
+
+> Allow camera access when prompted. Show your hand in the frame and see the AI recognize your gestures in real-time!
+
+---
+
+## ✨ Key Features
+
+| Feature | Description |
 |---|---|
-| 🧠 **Hybrid Neural Mesh** | Uses MediaPipe's high-fidelity hand tracking for sub-millimeter gesture precision. |
-| 🤝 **Expression Bridge** | Real-time translation from Sign Language ➔ Spoken Audio for non-signing listeners. |
-| 📝 **Communication Builder** | Allows users to construct complex sentences naturally through signing. |
-| ⌨️ **Silent Bridge** | A specialized interface for typing text that is instantly translated into voice and visual signs. |
-| 🚪 **Interaction Rooms** | Secure, multi-device rooms where an **Interview Panel (Host)** and **Signer** can interact remotely. |
-| 📊 **Real-Time Analytics** | Displays confidence metrics and hand tracking status to ensure clear communication. |
+| 🧠 **Hybrid Neural Mesh** | MediaPipe's high-fidelity hand tracking for sub-millimeter gesture precision |
+| 🤝 **Expression Bridge** | Real-time translation from Sign Language ➔ Spoken Audio |
+| 📝 **Communication Builder** | Build complex sentences naturally through signing |
+| ⌨️ **Silent Bridge** | Type text which is instantly translated into voice |
+| 🚪 **Interaction Rooms** | Multi-device rooms for Interview/Signer remote interaction |
+| 📊 **Real-Time Analytics** | Live confidence metrics and hand tracking status |
 
 ---
 
-## 🛠️ Project Roadmap (Current Status: Phase 1)
+## 🛠️ Tech Stack
 
-### **✅ Phase 1 – The Accessibility Core**
-- Fully functional local and remote communication bridge.
-- Real-time gesture-to-speech engine.
-- Interactive dashboard for "Normal" to "Signer" interaction.
-- Secure multi-room synchronization logic.
-
-### **✨ Phase 2 – Vocabulary & Fluidity**
-- Implementing **LSTM (Long Short-Term Memory)** networks for continuous sign translation.
-- Expanding vocabulary to 100+ common daily phrases.
-- Multi-hand interaction support for complex signs.
+```
+Frontend   →  HTML5 · Vanilla JavaScript · CSS3 (Glassmorphism)
+Backend    →  Flask · Flask-SocketIO (WebSocket streaming)
+AI Engine  →  MediaPipe (Hand Tracking) · TensorFlow/CNN (Classifier)
+Deployment →  Docker · Hugging Face Spaces · Gunicorn
+```
 
 ---
 
-## 💻 Tech Stack & Architecture
+## 📦 Run Locally
 
-- **AI Engine:** MediaPipe (Neural Mesh) + TensorFlow/CNN (Custom Classifier).
-- **Backend:** Flask + Flask-SocketIO (Optimized WebSocket streaming).
-- **Frontend:** Vanilla JavaScript, CSS3 (Glassmorphism), HTML5.
-- **Security:** Integrated HTTPS Support + Docker ready for any cloud deployment.
+```bash
+# 1. Clone the repo
+git clone https://github.com/YOUR_USERNAME/HandSpeak-AI.git
+cd HandSpeak-AI
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Initialize the model
+python create_demo_model.py
+
+# 4. Run the app
+python app.py
+```
+
+Then open: **[http://localhost:5000](http://localhost:5000)**
 
 ---
 
-## 📦 Quick Start Guide
+## 🤖 Recognized Gestures
 
-1. **Install Requirements:** `pip install -r requirements.txt`
-2. **Initialize Engine:** `python create_demo_model.py`
-3. **Launch Bridge:** `python app.py` 
-   - Open: [http://localhost:5000](http://localhost:5000)
+| Gesture | Sign | Gesture | Sign |
+|---|---|---|---|
+| ✋ Hello | Open palm | 👍 Yes | Thumbs up |
+| ✊ A | Fist | ✌️ Peace | V sign |
+| 🤙 ILoveYou | Pinky + thumb | 🤏 OK | OK sign |
+| 🛑 Stop | Flat hand | 🍽️ Eat | All fingers pinched |
 
 ---
 
-## 📷 Data Collection & Training
+## 🗺️ Roadmap
 
-To train the AI for custom signs tailored to your local dialect:
-- **Collect:** `python collect_data.py --gesture hello --count 500`
-- **Train:** `python train_model.py`
+- ✅ **Phase 1** — Real-time gesture recognition + multi-room communication
+- 🔜 **Phase 2** — LSTM for continuous sentence translation
+- 🔜 **Phase 3** — 100+ gesture vocabulary + multi-hand support
 
-*HandSpeak: Breaking the silence through the power of AI.*
+---
+
+## 📷 Train Your Own Model
+
+```bash
+# Collect gesture data
+python collect_data.py --gesture hello --count 500
+
+# Train the classifier
+python train_model.py
+```
+
+---
+
+<div align="center">
+
+Made with ❤️ for accessibility and inclusion
+
+</div>
